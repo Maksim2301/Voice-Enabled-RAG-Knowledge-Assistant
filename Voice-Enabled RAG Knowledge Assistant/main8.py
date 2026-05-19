@@ -14,7 +14,7 @@ from langchain_classic.chains import create_retrieval_chain, create_history_awar
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.messages import HumanMessage, AIMessage
 
-os.environ["GOOGLE_API_KEY"] = "AIzaSyCEPCkvqWhIjMFf4I2Pc867oaxYeNyD1pQ"
+os.environ["GOOGLE_API_KEY"] = ""
 
 def init_rag_system(materials_dir="materials"):
     print("[Система] Ініціалізація бази знань...")
@@ -22,7 +22,6 @@ def init_rag_system(materials_dir="materials"):
     embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
     index_path = "faiss_index"
 
-    # Використовуємо стабільну модель
     llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0.3)
 
     if os.path.exists(index_path):
